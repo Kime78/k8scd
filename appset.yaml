@@ -7,7 +7,7 @@ spec:
   # The Generator dictates WHAT data to use to create apps.
   generators:
   - git:
-      repoURL: https://github.com/argoproj/argocd-example-apps.git
+      repoURL: https://github.com/Kime78/k8scd.git
       revision: HEAD
       # This looks for any folder inside the repo that contains workloads
       directories:
@@ -22,7 +22,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/argoproj/argocd-example-apps.git
+        repoURL: https://github.com/Kime78/k8scd.git
         targetRevision: HEAD
         # Points to the specific folder discovered by the generator
         path: '{{path}}'
