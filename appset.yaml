@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-apps
+  namespace: argocd
+spec:
+  # The Generator dictates WHAT data to use to create apps.
+  generators:
+  - git:
+      repoURL: https://github.com/argoproj/argocd-example-apps.git
+      revision: HEAD
+      # This looks for any folder inside the repo that contains workloads
+      directories:
+      - path: apps/*
+
+  # The Template dictates HOW to build the app using the data from the generator.
+  template:
+    metadata:
+      # '{{path.basename}}' is a variable injected by the Git generator.
+      # If the folder is 'apps/guestbook', the app name becomes 'guestbook'.
+      name: '{{path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/argoproj/argocd-example-apps.git
+        targetRevision: HEAD
+        # Points to the specific folder discovered by the generator
+        path: '{{path}}'
+      destination:
+        # Deploying locally to the same cluster Argo CD is running on
+        server: https://kubernetes.default.svc
+        namespace: default
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
